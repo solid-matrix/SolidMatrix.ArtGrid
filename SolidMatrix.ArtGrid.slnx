@@ -1,0 +1,6 @@
+<Solution>
+    <Project Path="SolidMatrix.ArtGrid.Collages/SolidMatrix.ArtGrid.Collages.csproj" Id="42c14854-98cb-4c1b-b45c-ec5edd629e32" />
+    <Project Path="SolidMatrix.ArtGrid.Common/SolidMatrix.ArtGrid.Common.csproj" />
+    <Project Path="SolidMatrix.ArtGrid.Models/SolidMatrix.ArtGrid.Models.csproj" />
+    <Project Path="SolidMatrix.ArtGrid.Sheets/SolidMatrix.ArtGrid.Sheets.csproj" />
+</Solution>

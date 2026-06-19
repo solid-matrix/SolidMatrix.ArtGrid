@@ -1,0 +1,112 @@
+<UserControl
+    x:Class="SolidMatrix.ArtGrid.Models.ModelsView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:SolidMatrix.ArtGrid.Models"
+    xmlns:common="clr-namespace:SolidMatrix.ArtGrid.Common;assembly=SolidMatrix.ArtGrid.Common"
+    x:DataType="local:ModelsViewModel"
+    mc:Ignorable="d"
+    d:DesignWidth="1024"
+    d:DesignHeight="768"
+    DragDrop.AllowDrop="True"
+    Background="White">
+
+    <Grid RowDefinitions="*" ColumnDefinitions="*,8,240">
+
+        <!-- Preview canvas -->
+        <Border Grid.Column="0" Background="#eee" BorderBrush="#888" BorderThickness="1">
+            <common:SkiaCanvas x:Name="Canvas" />
+        </Border>
+
+        <!-- Settings panel -->
+        <StackPanel Grid.Column="2" Spacing="8">
+
+            <!-- General section -->
+            <Grid ColumnDefinitions="80,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="4">
+                <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
+                           HorizontalAlignment="Center" FontWeight="Bold"
+                           Text="{x:Static local:Strings.Layout}" />
+
+                <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Text="{x:Static local:Strings.Layout}" />
+                <ComboBox Grid.Row="1" Grid.Column="1" VerticalContentAlignment="Center"
+                          ItemsSource="{Binding Layouts}"
+                          SelectedValue="{Binding SelectedLayout}"
+                          DisplayMemberBinding="{Binding Name}" />
+
+                <TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Text="{x:Static local:Strings.RepeatMode}" />
+                <ComboBox Grid.Row="2" Grid.Column="1" VerticalContentAlignment="Center"
+                          ItemsSource="{Binding RepeatModes}"
+                          SelectedValue="{Binding RepeatMode}"
+                          SelectedValueBinding="{Binding Value}"
+                          DisplayMemberBinding="{Binding Name}" />
+
+                <TextBlock Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Text="{x:Static local:Strings.Rotation}" />
+                <ComboBox Grid.Row="3" Grid.Column="1" VerticalContentAlignment="Center"
+                          ItemsSource="{Binding Rotations}"
+                          SelectedValue="{Binding Rotation}"
+                          SelectedValueBinding="{Binding Value}"
+                          DisplayMemberBinding="{Binding Name}" />
+            </Grid>
+
+            <Separator />
+
+            <!-- Model area section -->
+            <Grid ColumnDefinitions="80,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="4">
+                <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
+                           HorizontalAlignment="Center" FontWeight="Bold"
+                           Text="{x:Static local:Strings.ModelArea}" />
+
+                <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Text="{x:Static local:Strings.Scale}" />
+                <NumericUpDown Grid.Row="1" Grid.Column="1" VerticalContentAlignment="Center"
+                               Value="{Binding ModelScale}" Minimum="0.05" Maximum="20" Increment="0.05" FormatString="P0" />
+
+                <TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Text="{x:Static local:Strings.TransX}" />
+                <NumericUpDown Grid.Row="2" Grid.Column="1" VerticalContentAlignment="Center"
+                               Value="{Binding ModelTransX}" Minimum="-1" Maximum="1" Increment="0.05" FormatString="P0" />
+
+                <TextBlock Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Text="{x:Static local:Strings.TransY}" />
+                <NumericUpDown Grid.Row="3" Grid.Column="1" VerticalContentAlignment="Center"
+                               Value="{Binding ModelTransY}" Minimum="-1" Maximum="1" Increment="0.05" FormatString="P0" />
+            </Grid>
+
+            <Separator />
+
+            <!-- Pattern (color) area section -->
+            <Grid ColumnDefinitions="80,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="4">
+                <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
+                           HorizontalAlignment="Center" FontWeight="Bold"
+                           Text="{x:Static local:Strings.ColorArea}" />
+
+                <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Text="{x:Static local:Strings.Scale}" />
+                <NumericUpDown Grid.Row="1" Grid.Column="1" VerticalContentAlignment="Center"
+                               Value="{Binding ColorScale}" Minimum="0.05" Maximum="20" Increment="0.05" FormatString="P0" />
+
+                <TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Text="{x:Static local:Strings.TransX}" />
+                <NumericUpDown Grid.Row="2" Grid.Column="1" VerticalContentAlignment="Center"
+                               Value="{Binding ColorTransX}" Minimum="-1" Maximum="1" Increment="0.05" FormatString="P0" />
+
+                <TextBlock Grid.Row="3" Grid.Column="0" VerticalAlignment="Center" Text="{x:Static local:Strings.TransY}" />
+                <NumericUpDown Grid.Row="3" Grid.Column="1" VerticalContentAlignment="Center"
+                               Value="{Binding ColorTransY}" Minimum="-1" Maximum="1" Increment="0.05" FormatString="P0" />
+            </Grid>
+
+            <Separator />
+
+            <!-- Show label checkbox -->
+            <CheckBox IsChecked="{Binding IsLabelShown}" Content="{x:Static local:Strings.ShowLabel}" />
+
+            <!-- Buttons -->
+            <Grid ColumnDefinitions="*,8,*">
+                <Button Grid.Column="0" HorizontalAlignment="Stretch"
+                        Command="{Binding ResetCommand}"
+                        Content="{x:Static local:Strings.Reset}" />
+                <Button Grid.Column="2" HorizontalAlignment="Stretch" Classes="accent"
+                        Click="SaveButton_Click"
+                        Content="{x:Static local:Strings.Save}" />
+            </Grid>
+
+        </StackPanel>
+    </Grid>
+</UserControl>

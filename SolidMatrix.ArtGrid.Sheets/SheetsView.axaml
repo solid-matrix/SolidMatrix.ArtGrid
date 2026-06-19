@@ -1,0 +1,49 @@
+<UserControl
+    x:Class="SolidMatrix.ArtGrid.Sheets.SheetsView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:local="clr-namespace:SolidMatrix.ArtGrid.Sheets"
+    xmlns:common="clr-namespace:SolidMatrix.ArtGrid.Common;assembly=SolidMatrix.ArtGrid.Common"
+    xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+    x:DataType="local:SheetsViewModel"
+    mc:Ignorable="d"
+    d:DesignWidth="1024"
+    d:DesignHeight="768"
+    DetachedFromVisualTree="OnDetached"
+    >
+  <UserControl.Resources>
+    <common:FileNameWithoutExtensionConverter x:Key="FileNameWithoutExtensionConverter" />
+  </UserControl.Resources>
+
+  <Grid ColumnDefinitions="*,280" ColumnSpacing="8">
+
+    <Border Grid.Column="0" CornerRadius="4" ClipToBounds="True" Padding="4" Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}">
+      <common:SkiaCanvas x:Name="Canvas" Paint="Canvas_Paint" />
+    </Border>
+
+    <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto,Auto,Auto,Auto,Auto" RowSpacing="8" >
+      <TextBlock Grid.Row="0" Text="{x:Static local:Strings.Files}" FontWeight="SemiBold" />
+      <ListBox Grid.Row="1" x:Name="FileListBox" ItemsSource="{Binding ImagePaths}" SelectedIndex="{Binding SelectedIndex, Mode=TwoWay}" DragDrop.AllowDrop="True" DragDrop.DragOver="ListBox_DragOver" DragDrop.Drop="ListBox_Drop">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="sys:String">
+            <TextBlock Text="{Binding Converter={StaticResource FileNameWithoutExtensionConverter}}" />
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+      <TextBlock Grid.Row="2" Text="{x:Static local:Strings.Prefix}" FontWeight="SemiBold" />
+      <TextBox Grid.Row="3" Text="{Binding Prefix, Mode=TwoWay}" />
+
+      <TextBlock Grid.Row="4" Text="{x:Static local:Strings.Suffix}" FontWeight="SemiBold" />
+      <TextBox Grid.Row="5" Text="{Binding Suffix, Mode=TwoWay}" />
+
+      <Grid Grid.Row="6" ColumnDefinitions ="*,*,*" ColumnSpacing="8">
+        <Button Grid.Column="0" HorizontalAlignment="Stretch" Command="{Binding ClearCommand}" Content="{x:Static local:Strings.Clear}" />
+        <Button Grid.Column="1" HorizontalAlignment="Stretch" Command="{Binding AddCommand}" Content="{x:Static local:Strings.Add}" />
+        <Button Grid.Column="2" HorizontalAlignment="Stretch" Command="{Binding SaveCommand}" Classes="accent" Content="{x:Static local:Strings.Save}" />
+      </Grid>
+    </Grid>
+  </Grid>
+</UserControl>

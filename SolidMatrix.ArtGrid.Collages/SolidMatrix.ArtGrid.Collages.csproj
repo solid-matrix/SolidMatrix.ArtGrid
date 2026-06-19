@@ -1,0 +1,41 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+     <OutputType>WinExe</OutputType>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <LangVersion>latest</LangVersion>
+        <BuiltInComInteropSupport>false</BuiltInComInteropSupport>
+        <PublishAot>true</PublishAot>
+			<AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+        <ApplicationIcon>Assets\ag-collages-logo.ico</ApplicationIcon>
+  </PropertyGroup>
+	
+ <ItemGroup>
+        <AvaloniaResource Include="Assets\ag-collages-logo.png" />
+        <AvaloniaResource Include="Assets\ag-collages-logo.ico" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Avalonia" />
+        <PackageReference Include="Avalonia.Desktop" />
+        <PackageReference Include="Avalonia.Themes.Fluent" />
+        <PackageReference Include="Avalonia.Skia" />
+        <PackageReference Include="CommunityToolkit.Mvvm" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+        <PackageReference Include="SkiaSharp" />
+        <PackageReference Include="NetVips" />
+        <PackageReference Include="NetVips.Native" />
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+        <PackageReference Include="AvaloniaUI.DiagnosticsSupport" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\SolidMatrix.ArtGrid.Common\SolidMatrix.ArtGrid.Common.csproj" />
+    </ItemGroup>
+
+
+</Project>
